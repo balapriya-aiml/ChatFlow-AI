@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Subtle, refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #d6dbe4;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+  }
+}
+
+/* Refined range slider */
+input[type="range"].cf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].cf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].cf-slider::-webkit-slider-thumb:hover {
+  background: #2563eb;
+  transform: scale(1.1);
+}
+
+input[type="range"].cf-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+}
+
+/* Subtle loading bar pulse for active AI response */
+@keyframes cf-pulse-dot {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.cf-typing-dot {
+  animation: cf-pulse-dot 1.2s ease-in-out infinite;
+}
+
+.cf-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.cf-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-typing-dot {
+    animation: none;
+    opacity: 0.65;
+  }
+}
+
+/* Editorial Markdown typography inside AI messages */
+.cf-prose {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #1e293b;
+}
+
+.cf-prose > *:first-child {
+  margin-top: 0;
+}
+
+.cf-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.cf-prose p {
+  margin: 0.7rem 0;
+}
+
+.cf-prose h1,
+.cf-prose h2,
+.cf-prose h3,
+.cf-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+  line-height: 1.35;
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.cf-prose h1 {
+  font-size: 1.25rem;
+}
+
+.cf-prose h2 {
+  font-size: 1.125rem;
+}
+
+.cf-prose h3 {
+  font-size: 1rem;
+}
+
+.cf-prose h4 {
+  font-size: 0.9375rem;
+}
+
+.cf-prose ul,
+.cf-prose ol {
+  margin: 0.6rem 0;
+  padding-left: 1.35rem;
+}
+
+.cf-prose ul {
+  list-style-type: disc;
+}
+
+.cf-prose ol {
+  list-style-type: decimal;
+}
+
+.cf-prose li {
+  margin: 0.3rem 0;
+  padding-left: 0.15rem;
+}
+
+.cf-prose li::marker {
+  color: #64748b;
+}
+
+.cf-prose li > ul,
+.cf-prose li > ol {
+  margin: 0.25rem 0;
+}
+
+.cf-prose strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.cf-prose blockquote {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.cf-prose a {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #93c5fd;
+  text-underline-offset: 2px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.cf-prose a:hover {
+  color: #1d4ed8;
+  text-decoration-color: #1d4ed8;
+}
+
+.cf-prose hr {
+  margin: 1.25rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cf-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.cf-prose th,
+.cf-prose td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cf-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.cf-prose th {
+  background-color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.cf-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.835em;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+}

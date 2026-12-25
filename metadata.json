@@ -1,0 +1,6 @@
+{
+  "name": "ChatFlow AI",
+  "description": "An intelligent LLM conversation and management platform powered by Google Gemini API with local conversation history, custom instructions, model configuration, and real token usage monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
