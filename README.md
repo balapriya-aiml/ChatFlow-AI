@@ -146,8 +146,3 @@ The production server serves the compiled frontend from `dist/` and all `/api/*`
 | `gemini-3.5-flash-lite`  | Gemini 3.5 Flash Lite  | Yes (0.0 – 2.0)     | Minimal, Low, Medium, High |
 | `gemini-4-hydrogen`      | Gemini 4 Hydrogen      | Adaptive decoding   | Low, Medium, High          |
 
----
-
-## License
-
-Academic project — Version 1.0.0.
